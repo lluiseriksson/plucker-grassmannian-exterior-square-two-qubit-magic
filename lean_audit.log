@@ -1,0 +1,32 @@
+'PluckerGrassmannian.t01_grassmann_l4_sos_cleared_identity' depends on axioms: [propext, Quot.sound]
+'PluckerGrassmannian.t02_grassmann_l4_sos_nonneg' depends on axioms: [propext, Quot.sound]
+'PluckerGrassmannian.t03_grassmann_l4_homogenized_sos' depends on axioms: [propext, Quot.sound]
+'PluckerGrassmannian.t04_grassmann_l4_homogenized_nonneg' depends on axioms: [propext, Quot.sound]
+'PluckerGrassmannian.t05_grassmann_l4_equality_point_unique' depends on axioms: [propext, Quot.sound]
+'PluckerGrassmannian.t06_grassmann_l4_saturators_m3_m4_m6' does not depend on any axioms
+'PluckerGrassmannian.t07_cauchy_lagrange_zero_sum_fourth' depends on axioms: [propext, Quot.sound]
+'PluckerGrassmannian.t08_plucker_3term_parity_obstruction' does not depend on any axioms
+'PluckerGrassmannian.t09_universal_lambda2_floor_exceeds_hadamard' depends on axioms: [propext, Quot.sound]
+'PluckerGrassmannian.t10_su4_l4_realizability_barrier_beats_o15_star' does not depend on any axioms
+'PluckerGrassmannian.t11_su4_l1_realizability_barrier_beats_o15_star' does not depend on any axioms
+'PluckerGrassmannian.t12_sine_distance_cot_reciprocals' does not depend on any axioms
+'PluckerGrassmannian.t13_amgm_reciprocal_sum_ge_two' depends on axioms: [propext, Quot.sound]
+'PluckerGrassmannian.t14_hadamard_exterior_weighing_l4_identity' depends on axioms: [propext, Quot.sound]
+'PluckerGrassmannian.t15_grover_exterior_l4_expansion' depends on axioms: [propext, Quot.sound]
+'PluckerGrassmannian.t16_grover_exterior_l4_values_m3_to_m8' does not depend on any axioms
+'PluckerGrassmannian.t17_grover_g6_w15_9_exact' does not depend on any axioms
+'PluckerGrassmannian.t18_conference_c6_exterior_exact' does not depend on any axioms
+'PluckerGrassmannian.t19_so6_to_ad_su4_hierarchy_inversion' does not depend on any axioms
+'PluckerGrassmannian.t20_grover_g6_magic_surplus_over_product' does not depend on any axioms
+'PluckerGrassmannian.t21_o7_star_exterior_beats_grover_g7' does not depend on any axioms
+'PluckerGrassmannian.t22_o7_star_exterior_exceeds_grassmann_floor' does not depend on any axioms
+'PluckerGrassmannian.t23_hessian_h4_so4_exact' does not depend on any axioms
+'PluckerGrassmannian.t24_hessian_g5_so5_exact' does not depend on any axioms
+'PluckerGrassmannian.t25_hessian_g6_so6_exact' does not depend on any axioms
+'PluckerGrassmannian.t26_hessian_c6_so6_morse_index_5_exact' does not depend on any axioms
+'PluckerGrassmannian.t27_hodge_so4_quartic_algebraic_identity' depends on axioms: [propext, Quot.sound]
+'PluckerGrassmannian.t28_hodge_so4_disjoint_permutations_give_3_halves' does not depend on any axioms
+'PluckerGrassmannian.t29_grover_m6_beats_hadamard_m8_ratio' does not depend on any axioms
+'PluckerGrassmannian.t30_asymptotic_l1_ratio_strictly_below_one' does not depend on any axioms
+'PluckerGrassmannian.t31_grover_exterior_l4_cubic_growth_m_ge_6' depends on axioms: [propext, Quot.sound]
+'PluckerGrassmannian.t32_complete_two_qubit_l4_ladder_ordering' does not depend on any axioms

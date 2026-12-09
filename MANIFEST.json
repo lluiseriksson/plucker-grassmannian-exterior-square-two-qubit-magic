@@ -1,0 +1,205 @@
+{
+  "suite": "plucker-grassmannian-exterior-square-two-qubit-magic",
+  "all_passed": true,
+  "passed_count": 16,
+  "cert_sha256": "eff9946eb2c0d183d589e86b52a1f710c89f7faa5dee8d9192e34b0d2dc98d2a",
+  "checks": [
+    {
+      "id": "C01",
+      "description": "AST purity (zero floats, zero complex, zero ast.Div)",
+      "passed": true,
+      "details": {
+        "bad_floats": 0,
+        "bad_complex": 0,
+        "bad_div": 0
+      }
+    },
+    {
+      "id": "C02",
+      "description": "Exact Grassmannian L4 SOS certificate t*[(1+t)(1+w^2/t)+3(1-w)^2-3]=(t-w)^2+t(2w-1)^2",
+      "passed": true,
+      "details": {
+        "rational_grid_points_verified": 770,
+        "unique_sos_root": "t=1/2, w=1/2"
+      }
+    },
+    {
+      "id": "C03",
+      "description": "Exact Grassmannian L4 saturators at m=3 (1/3), m=4 rotated octagon (3/16), m=6 hexagon (1/12)",
+      "passed": true,
+      "details": {
+        "m3": "1/3",
+        "m4_rotated_octagon": "3/16",
+        "m6_hexagon": "1/12"
+      }
+    },
+    {
+      "id": "C04",
+      "description": "Universal Lambda^2(O(m)) floor (3/2)(1-1/m) & Ad(SU(4)) barrier 5/4 > 57/50 (magic <= log2(64/9))",
+      "passed": true,
+      "details": {
+        "su4_l4_floor": "5/4",
+        "gap_over_O15_star": "11/100",
+        "su4_magic_arg": "64/9",
+        "m_checked": 14
+      }
+    },
+    {
+      "id": "C05",
+      "description": "Plucker 3-term parity obstruction & exact Cauchy-Lagrange identity 2(w1^4+w2^4+w3^4)=(w1^2+w2^2+w3^2)^2",
+      "passed": true,
+      "details": {
+        "lagrange_pairs_checked": 121,
+        "parity_obstruction_3term": "8/8 nonzero"
+      }
+    },
+    {
+      "id": "C06",
+      "description": "Exact cyclic tridiagonal inverse T*S=I (m=3,4,6) & SU(4) L1 barrier 30+15*sqrt(3) < 57",
+      "passed": true,
+      "details": {
+        "m3_inv": "exact",
+        "m4_inv": "exact",
+        "m6_cot_pi12": "2+sqrt(3)",
+        "su4_l1_gap_sq": 54
+      }
+    },
+    {
+      "id": "C07",
+      "description": "Exact Hadamard exterior-square weighing law Lambda^2(H_m/sqrt(m))=2/m W(C(m,2),m^2/4) for m=4,8",
+      "passed": true,
+      "details": {
+        "H_4": {
+          "dim": 6,
+          "weight": 4,
+          "L4": "3/2",
+          "L1": "12"
+        },
+        "H_8": {
+          "dim": 28,
+          "weight": 16,
+          "L4": "7/4",
+          "L1": "112"
+        }
+      }
+    },
+    {
+      "id": "C08",
+      "description": "Universal Grover exterior-square L4 & L1 formulas verified exact on m=3..8",
+      "passed": true,
+      "details": {
+        "3": {
+          "L4": "11/9",
+          "L1": "5"
+        },
+        "4": {
+          "L4": "3/2",
+          "L1": "12"
+        },
+        "5": {
+          "L4": "194/125",
+          "L1": "26"
+        },
+        "6": {
+          "L4": "5/3",
+          "L1": "45"
+        },
+        "7": {
+          "L4": "723/343",
+          "L1": "69"
+        },
+        "8": {
+          "L4": "49/16",
+          "L1": "98"
+        }
+      }
+    },
+    {
+      "id": "C09",
+      "description": "Exact Grover-to-Weighing isomorphism Lambda^2(I_6 - J_6/3) = W(15,9)/3 (L4=5/3, L1=45)",
+      "passed": true,
+      "details": {
+        "weighing": "W(15,9)/3",
+        "L4": "5/3",
+        "L1": "45"
+      }
+    },
+    {
+      "id": "C10",
+      "description": "Exact Lambda^2(C_6/sqrt(5)): L4=219/125 > 5/3 & L1=51 > 45 (strict SU(4) L1-vs-L4 bifurcation)",
+      "passed": true,
+      "details": {
+        "counts_abs_5W": {
+          "0": 30,
+          "1": 135,
+          "2": 60
+        },
+        "L4": "219/125",
+        "L1": "51"
+      }
+    },
+    {
+      "id": "C11",
+      "description": "Exact rational Riemannian Hessian on so(4) at H_4/2: {1^[6]} > 0 (Morse index 0)",
+      "passed": true,
+      "details": {
+        "dim": 6,
+        "spectrum": "{1^[6]}",
+        "morse_index": 0,
+        "trace": "6"
+      }
+    },
+    {
+      "id": "C12",
+      "description": "Exact rational Riemannian Hessian on so(5) at G_5: {108/125^[6], 264/125^[4]} > 0 (Morse index 0)",
+      "passed": true,
+      "details": {
+        "dim": 10,
+        "spectrum": "{108/125^[6], 264/125^[4]}",
+        "morse_index": 0,
+        "trace": "1704/125"
+      }
+    },
+    {
+      "id": "C13",
+      "description": "Exact rational Riemannian Hessian on so(6) at G_6 -> W(15,9)/3: {8/9^[10], 32/9^[5]} > 0 (Morse index 0)",
+      "passed": true,
+      "details": {
+        "dim": 15,
+        "spectrum": "{8/9^[10], 32/9^[5]}",
+        "morse_index": 0,
+        "trace": "80/3"
+      }
+    },
+    {
+      "id": "C14",
+      "description": "Exact rational Riemannian Hessian on so(6) at C_6/sqrt(5): {-64/625^[5], 184/125^[6], 232/125^[4]} (Morse index 5!)",
+      "passed": true,
+      "details": {
+        "dim": 15,
+        "spectrum": "{-64/625^[5], 184/125^[6], 232/125^[4]}",
+        "morse_index": 5,
+        "trace": "1968/125"
+      }
+    },
+    {
+      "id": "C15",
+      "description": "Exact Hodge star decomposition on SO(4): ||Lambda^2(Q)||_4^4 = (1/4)(||R_L||_4^4 + ||R_R||_4^4 + 6 sum R_L^2 R_R^2)",
+      "passed": true,
+      "details": {
+        "so4_rational_witness_L4": "500538454/284765625",
+        "hodge_off_block": 0,
+        "identity_exact": true
+      }
+    },
+    {
+      "id": "C16",
+      "description": "Exact Q(sqrt(2)) evaluation ||Lambda^2(O_7^*)||_4^4 = 2853/1372 - (72/343)*sqrt(2) < 723/343 = ||Lambda^2(G_7)||_4^4",
+      "passed": true,
+      "details": {
+        "L4_Lambda2_O7_star": "2853/1372 - (72/343)*sqrt(2)",
+        "beats_Lambda2_G7_by": "(39 + 288*sqrt(2))/1372"
+      }
+    }
+  ]
+}
