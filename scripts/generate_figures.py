@@ -53,7 +53,7 @@ def make_fig1_grassmann_universal_laws():
 
     ax1.axhline(1.0, color="#64748b", lw=1.3, ls=":", label=r"Full $\mathrm{O}(\binom{m}{2})$ Hadamard floor ($1$)")
     ax1.axhline(1.5, color="#1d4ed8", lw=1.1, ls="--", alpha=0.65, label=r"Asymptotic Plücker wall ($3/2$)")
-    ax1.plot(ms, floor_l4, "o-", color="#1d4ed8", lw=2.1, ms=4.8, label=r"Universal Plücker floor $\frac{3}{2}(1 - 1/m)$ (Thm. 4.1)")
+    ax1.plot(ms, floor_l4, "o-", color="#1d4ed8", lw=2.1, ms=4.8, label=r"Universal Plücker floor $\frac{3}{2}(1 - 1/m)$ (Thm. 4.2)")
     ax1.plot(ms[1::4], had_ext[1::4], "s-", color="#0f766e", lw=1.9, ms=5.5, label=r"Hadamard $\Lambda^2(H_m/\sqrt{m})$ ($2 - 2/m$)")
     ax1.plot(ms[:6], grover_l4[:6], "D--", color="#dc2626", lw=1.8, ms=5.2, label=r"Grover $\Lambda^2(I_m - \frac{2}{m}J_m)$ ($m \leq 8$)")
 
@@ -118,7 +118,7 @@ def make_fig2_su4_phase_diagram_and_inversion():
         l1_s.append(float(np.sum(np.abs(W))))
 
     ax1.scatter(l4_s, l1_s, s=7, alpha=0.30, color="#475569", edgecolors="none", zorder=2, label=r"Haar $\mathrm{Ad}(\mathrm{SU}(4)) = \Lambda^2(\mathrm{SO}(6))$ (1,200)")
-    ax1.axvline(1.25, color="#1d4ed8", lw=1.6, ls="--", label=r"Plücker $\mathrm{SU}(4)$ floor $5/4 = 1.25$ (Thm. 4.1)")
+    ax1.axvline(1.25, color="#1d4ed8", lw=1.6, ls="--", label=r"Plücker $\mathrm{SU}(4)$ floor $5/4 = 1.25$ (Thm. 4.2)")
     ax1.axhline(30.0 + 15.0 * math.sqrt(3.0), color="#0f766e", lw=1.5, ls="--", label=r"Grassmann $\mathrm{SU}(4)$ ceiling $30+15\sqrt{3} \approx 55.98$")
 
     # Forbidden O_15^* point in SO(15) \ Ad(SU(4))
@@ -159,7 +159,7 @@ def make_fig2_su4_phase_diagram_and_inversion():
     ax2.annotate("Min on SO(6)\n" + r"$\to$ Saddle (idx 5)", xy=(0.17, 1.84), xytext=(0.45, 2.12),
                  fontsize=7.4, color="#1e3a8a", fontweight="bold",
                  arrowprops=dict(arrowstyle="->", color="#1e3a8a", lw=1.0))
-    ax2.annotate("Worst on SO(6)\n" + r"$\to$ Global min (idx 0)!", xy=(3.17, 1.76), xytext=(1.95, 2.08),
+    ax2.annotate("Worst on SO(6)\n" + r"$\to$ Rigid min (idx 0)", xy=(3.17, 1.76), xytext=(2.00, 2.08),
                  fontsize=7.4, color="#991b1b", fontweight="bold",
                  arrowprops=dict(arrowstyle="->", color="#991b1b", lw=1.0))
 
@@ -204,8 +204,8 @@ def make_fig3_hessian_spectra_and_morse_reversal():
     labels = [
         "Product\n$U_1 \\otimes U_2$",
         "$\\Lambda^2(C_6/\\sqrt{5})$\n(saddle)",
-        "$U_{15,9} = \\Lambda^2(G_6)$\n(rigid max)",
-        "Plücker $\\mathrm{SU}(4)$\nceiling (Thm. 4.1)",
+        "$R_{U_{15,9}} \\sim \\Lambda^2(\\widetilde{G}_6)$\n(rigid max)",
+        "Plücker $\\mathrm{SU}(4)$\nceiling (Thm. 4.2)",
         "$\\mathrm{SO}(15)$ $O_{15}^*$\n(forbidden)",
         "Cauchy-Schwarz\nHadamard wall",
     ]

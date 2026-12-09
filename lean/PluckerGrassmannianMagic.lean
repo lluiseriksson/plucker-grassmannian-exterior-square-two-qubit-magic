@@ -1,6 +1,6 @@
 /-
   PluckerGrassmannianMagic.lean
-  Standalone zero-import constructive Lean 4.36.0 formalization (32 theorems,
+  Standalone zero-import constructive Lean 4.36.0 formalization (34 theorems,
   0 sorryAx, 0 Classical.choice, -DwarningAsError=true) for Discovery Cycle #24:
 
   "Exact Plucker-Grassmannian L4 and L1 Extremal Laws, Universal Lambda^2(O(m))
@@ -595,8 +595,48 @@ theorem t32_complete_two_qubit_l4_ladder_ordering :
     (219 : Int) * 81 < 319 * 125 := by
   decide
 
+theorem t33_grover_schur_std_always_pos (m : Int) :
+    3 * m * m - 20 * m + 36 > 0 := by
+  have hid : 3 * (3 * m * m - 20 * m + 36) = (3 * m - 10) * (3 * m - 10) + 8 := by
+    apply poly_close m 0 0 0
+      (.mul (.const 3) (.add (.sub (.mul (.mul (.const 3) (.var 0)) (.var 0)) (.mul (.const 20) (.var 0))) (.const 36)))
+      (.add (.mul (.sub (.mul (.const 3) (.var 0)) (.const 10)) (.sub (.mul (.const 3) (.var 0)) (.const 10))) (.const 8)) <;> rfl
+  have hsq : 0 ≤ (3 * m - 10) * (3 * m - 10) := sq_nonneg (3 * m - 10)
+  omega
+
+theorem t34_grover_schur_hook_morse_phase_transition (m : Int) (hm : m ≥ 8) :
+    (m - 4) * (m - 4) * (m - 4) * (m - 4) - 12 * (m - 4) * (m - 4) - 16 > 0 := by
+  let s := m - 8
+  have hs : 0 ≤ s := by omega
+  have hid : (m - 4) * (m - 4) * (m - 4) * (m - 4) - 12 * (m - 4) * (m - 4) - 16
+      = s * s * s * s + 16 * s * s * s + 84 * s * s + 160 * s + 48 := by
+    dsimp only [s]
+    apply poly_close m 0 0 0
+      (.sub (.sub (.mul (.mul (.mul (.sub (.var 0) (.const 4)) (.sub (.var 0) (.const 4)))
+                                (.sub (.var 0) (.const 4))) (.sub (.var 0) (.const 4)))
+                  (.mul (.mul (.const 12) (.sub (.var 0) (.const 4))) (.sub (.var 0) (.const 4))))
+            (.const 16))
+      (.add (.add (.add (.add (.mul (.mul (.mul (.sub (.var 0) (.const 8)) (.sub (.var 0) (.const 8)))
+                                          (.sub (.var 0) (.const 8))) (.sub (.var 0) (.const 8)))
+                              (.mul (.mul (.mul (.const 16) (.sub (.var 0) (.const 8))) (.sub (.var 0) (.const 8)))
+                                    (.sub (.var 0) (.const 8))))
+                        (.mul (.mul (.const 84) (.sub (.var 0) (.const 8))) (.sub (.var 0) (.const 8))))
+                  (.mul (.const 160) (.sub (.var 0) (.const 8))))
+            (.const 48)) <;> rfl
+  have hs2 : 0 ≤ s * s := Int.mul_nonneg hs hs
+  have hs3 : 0 ≤ s * s * s := Int.mul_nonneg hs2 hs
+  have hs4 : 0 ≤ s * s * s * s := Int.mul_nonneg hs3 hs
+  have h16 : 0 ≤ 16 * s * s * s := by
+    have : 16 * s * s * s = 16 * (s * s * s) := by
+      rw [Int.mul_assoc 16 s s, Int.mul_assoc 16 (s * s) s]
+    rw [this]; exact Int.mul_nonneg (by omega) hs3
+  have h84 : 0 ≤ 84 * s * s := by
+    have : 84 * s * s = 84 * (s * s) := Int.mul_assoc 84 s s
+    rw [this]; exact Int.mul_nonneg (by omega) hs2
+  omega
+
 -- ===========================================================================
--- Axiom audit on all 32 theorems (expect 0 sorryAx, 0 Classical.choice)
+-- Axiom audit on all 34 theorems (expect 0 sorryAx, 0 Classical.choice)
 -- ===========================================================================
 #print axioms t01_grassmann_l4_sos_cleared_identity
 #print axioms t02_grassmann_l4_sos_nonneg
@@ -630,5 +670,7 @@ theorem t32_complete_two_qubit_l4_ladder_ordering :
 #print axioms t30_asymptotic_l1_ratio_strictly_below_one
 #print axioms t31_grover_exterior_l4_cubic_growth_m_ge_6
 #print axioms t32_complete_two_qubit_l4_ladder_ordering
+#print axioms t33_grover_schur_std_always_pos
+#print axioms t34_grover_schur_hook_morse_phase_transition
 
 end PluckerGrassmannian

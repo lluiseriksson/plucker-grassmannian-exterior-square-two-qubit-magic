@@ -30,3 +30,5 @@
 'PluckerGrassmannian.t30_asymptotic_l1_ratio_strictly_below_one' does not depend on any axioms
 'PluckerGrassmannian.t31_grover_exterior_l4_cubic_growth_m_ge_6' depends on axioms: [propext, Quot.sound]
 'PluckerGrassmannian.t32_complete_two_qubit_l4_ladder_ordering' does not depend on any axioms
+'PluckerGrassmannian.t33_grover_schur_std_always_pos' depends on axioms: [propext, Quot.sound]
+'PluckerGrassmannian.t34_grover_schur_hook_morse_phase_transition' depends on axioms: [propext, Quot.sound]

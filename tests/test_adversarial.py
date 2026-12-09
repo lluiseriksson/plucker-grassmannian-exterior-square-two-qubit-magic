@@ -244,6 +244,45 @@ def test_hodge_star_so4_random_matrices():
 
 
 def test_table_numerical_precision_6dp():
+    # Verify all Table 1 base ||Q||_4^4, exterior norms, determinants, and Fig. 2(b) product benchmark!
+    for m, expected_base, expected_ext in [
+        (3, 11.0 / 9.0, 11.0 / 9.0),
+        (4, 1.0, 1.5),
+        (5, 29.0 / 25.0, 194.0 / 125.0),
+        (6, 14.0 / 9.0, 5.0 / 3.0),
+        (7, 103.0 / 49.0, 723.0 / 343.0),
+        (8, 11.0 / 4.0, 49.0 / 16.0),
+    ]:
+        Gm = np.eye(m) - (2.0 / m) * np.ones((m, m))
+        assert abs(float(np.sum(Gm**4)) - expected_base) < 1e-12
+        assert abs(float(np.sum(wedge2(Gm) ** 4)) - expected_ext) < 1e-12
+
+    # Verify explicit Q6 (Ehlich-Wojtas) and H2/sqrt(2) x G3 (Fig. 2b)
+    A = np.ones((3, 3)) - 2.0 * np.eye(3)
+    B = np.ones((3, 3))
+    S6 = np.block([[A, B], [B, -A]])
+    G_s6 = S6.T @ S6
+    w, V = np.linalg.eigh(G_s6)
+    Q6 = S6 @ (V * (1.0 / np.sqrt(w))) @ V.T
+    assert abs(float(np.sum(Q6**4)) - (401.0 - 40.0 * math.sqrt(10.0)) / 225.0) < 1e-12
+    assert f"{float(np.sum(Q6**4)):.6f}" == "1.220040"
+    assert f"{float(np.sum(wedge2(Q6) ** 4)):.6f}" == "1.712949"
+    assert f"{float(np.sum(np.abs(wedge2(Q6)))):.3f}" == "48.298"
+
+    H2 = np.array([[1.0, 1.0], [1.0, -1.0]]) / math.sqrt(2.0)
+    G3 = np.eye(3) - (2.0 / 3.0) * np.ones((3, 3))
+    P6 = np.kron(H2, G3)
+    assert abs(float(np.sum(P6**4)) - 11.0 / 9.0) < 1e-12
+    assert abs(float(np.sum(wedge2(P6) ** 4)) - 142.0 / 81.0) < 1e-12
+
+    # Verify det(O_7^*) = -1 and det(-O_7^*) = +1
+    K7 = np.array([[1.0 if (j - i) % 7 in (1, 2, 4) else -1.0 for j in range(7)] for i in range(7)])
+    O7 = K7 / (2.0 * math.sqrt(2.0)) + ((1.0 - 2.0 * math.sqrt(2.0)) / (14.0 * math.sqrt(2.0))) * np.ones((7, 7))
+    assert abs(np.linalg.det(O7) + 1.0) < 1e-12
+    assert abs(np.linalg.det(-O7) - 1.0) < 1e-12
+    assert abs(float(np.sum(O7**4)) - (76.0 - 12.0 * math.sqrt(2.0)) / 49.0) < 1e-12
+    assert f"{float(np.sum(O7**4)):.6f}" == "1.204682"
+
     assert f"{math.log2(64.0 / 9.0):.6f}" == "2.830075"
     assert f"{math.log2(800.0 / 107.0):.6f}" == "2.902389"
     assert f"{math.log2(6.0):.6f}" == "2.584963"
@@ -258,12 +297,44 @@ def test_table_numerical_precision_6dp():
     assert f"{1.0 / math.tan(math.pi / 16.0):.6f}" == "5.027339"
 
 
-def test_lean_file_zero_sorry_and_32_axiom_audits():
+def test_universal_grover_schur_hessian_phase_transition():
+    # Verify universal Schur eigenvalues for G_m on so(m) across m=3..8:
+    # lam_std(m) = 8*(m-2)*(3*m^2-20*m+36)/m^3 (mult m-1)
+    # lam_hook(m) = -4*((m-4)^4 - 12*(m-4)^2 - 16)/m^3 (mult C(m-1, 2))
+    for m in range(3, 9):
+        lam_std = 8.0 * (m - 2) * (3 * m * m - 20 * m + 36) / (m**3)
+        lam_hook = -4.0 * ((m - 4) ** 4 - 12 * (m - 4) ** 2 - 16) / (m**3)
+        assert lam_std > 0
+        if m <= 7:
+            assert lam_hook > 0
+        else:
+            assert lam_hook < 0
+        # Verify by finite differences along one vector in V_std and one in V_hook
+        Gm = np.eye(m) - (2.0 / m) * np.ones((m, m))
+        u = np.zeros(m); u[0] = 1.0; u[1] = -1.0
+        A_std = np.outer(u, np.ones(m)) - np.outer(np.ones(m), u)
+        A_std /= math.sqrt(float(np.sum(A_std**2)))
+        A_hook = np.zeros((m, m))
+        A_hook[0, 1] = 1.0; A_hook[1, 0] = -1.0
+        A_hook[1, 2] = 1.0; A_hook[2, 1] = -1.0
+        A_hook[2, 0] = 1.0; A_hook[0, 2] = -1.0
+        A_hook /= math.sqrt(float(np.sum(A_hook**2)))
+        eps = 1e-5
+        f0 = float(np.sum(wedge2(Gm) ** 4))
+        for A, expected in [(A_std, lam_std), (A_hook, lam_hook)]:
+            w, V = np.linalg.eigh(1j * A)
+            Qp = np.real((V * np.exp(-1j * eps * w)) @ V.conj().T) @ Gm
+            Qm = np.real((V * np.exp(1j * eps * w)) @ V.conj().T) @ Gm
+            d2 = (float(np.sum(wedge2(Qp) ** 4)) - 2 * f0 + float(np.sum(wedge2(Qm) ** 4))) / (eps**2)
+            assert abs(d2 - expected) < 1e-4
+
+
+def test_lean_file_zero_sorry_and_34_axiom_audits():
     lean_text = (ROOT / "lean" / "PluckerGrassmannianMagic.lean").read_text(encoding="utf-8")
     code_only = re.sub(r"/-.*?-/", "", lean_text, flags=re.S)
     code_only = re.sub(r"--[^\n]*", "", code_only)
     assert not re.search(r"\bsorry\b", code_only)
-    assert lean_text.count("#print axioms t") == 32
+    assert lean_text.count("#print axioms t") == 34
 
 
 def test_manifest_json_valid_if_present():
