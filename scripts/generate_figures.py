@@ -55,7 +55,7 @@ def make_fig1_grassmann_universal_laws():
     ax1.axhline(1.5, color="#1d4ed8", lw=1.1, ls="--", alpha=0.65, label=r"Asymptotic Plücker wall ($3/2$)")
     ax1.plot(ms, floor_l4, "o-", color="#1d4ed8", lw=2.1, ms=4.8, label=r"Universal Plücker floor $\frac{3}{2}(1 - 1/m)$ (Thm. 4.2)")
     ax1.plot(ms[1::4], had_ext[1::4], "s-", color="#0f766e", lw=1.9, ms=5.5, label=r"Hadamard $\Lambda^2(H_m/\sqrt{m})$ ($2 - 2/m$)")
-    ax1.plot(ms[:6], grover_l4[:6], "D--", color="#dc2626", lw=1.8, ms=5.2, label=r"Grover $\Lambda^2(I_m - \frac{2}{m}J_m)$ ($m \leq 8$)")
+    ax1.plot(ms[:5], grover_l4[:5], "D--", color="#dc2626", lw=1.8, ms=5.2, label=r"Grover $\Lambda^2(I_m - \frac{2}{m}J_m)$ ($m \leq 7$)")
 
     # Highlight m=6 Ad(SU(4)) barrier vs O_15^*
     ax1.scatter([6], [57.0 / 50.0], s=75, color="#7c3aed", marker="^", zorder=8, label=r"$\mathrm{SO}(15)$ $O_{15}^*$ ($57/50 = 1.14$, unreachable)")
